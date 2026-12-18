@@ -139,4 +139,4 @@ Everything under `evaluation/results/` is generated. Delete the folder and re-ru
 - **No augmentation at inference.** The augmentation layers from `src/data.py` are training-only; Keras disables them outside `training=True`, so evaluation sees deterministic inputs.
 - **Multi-class ROC.** AUC is one-vs-rest over all classes, reported per class and macro, weighted and micro averaged.
 
-Note: `src/data.py` is shadowed by the stub package `src/data/`, so `import src.data` resolves to the stub. `src/evaluate.py` loads `src/data.py` by path to reach the real pipeline. If `src/data/` is ever removed or merged, the script keeps working.
+Note: `src/data.py` is the single data module for the project; the stub package `src/data/` was removed, so `import src.data` resolves to it.
