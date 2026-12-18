@@ -34,10 +34,32 @@ Smallholder farmers and agricultural extension workers need a reliable, automate
 | :--- | :--- | :---: | :---: | :--- |
 | Simple Learned Baseline (LogReg, 32x32) | Val | `0.5870` | `0.4574` | Sampled subset (3k train / 1k val) |
 | Simple Learned Baseline (LogReg, 32x32) | Test | `0.5970` | `0.4944` | Sampled subset (1k test) |
-| Model A: Custom CNN (from scratch) | Val / Test | `TBD` | `TBD` | Built from scratch in Keras |
+| Model A: Custom CNN (from scratch) | Val / Test | `pending` | `pending` | Conv2D(32) → BN → ReLU → MaxPool → Conv2D(64) → BN → ReLU → MaxPool → Conv2D(128) → BN → ReLU → MaxPool → Conv2D(256) → BN → ReLU → MaxPool → GlobalAveragePooling → Dropout(0.4) → Dense(39, softmax). Test metrics come from `python src/evaluate.py`, which writes `evaluation/results/model_a/`. |
 | Model B: Pretrained CNN (Frozen Base) | Val / Test | `TBD` | `TBD` | Frozen VGG16 base (ImageNet weights) |
 | Model C: Fine-Tuned Pretrained CNN | Val / Test | `TBD` | `TBD` | Fine-tuned top layers (3-seed evaluation) |
 
+
+## Evaluation
+
+`src/evaluate.py` scores all three models on the shared held-out test set (`data/processed/test.csv`, 8,314 images across 39 classes), reusing the training preprocessing from `src/data.py` unchanged. Every model is scored on the same rows in file order, so Model A, Model B and Model C are directly comparable.
+
+All three models in one run:
+
+```bash
+python src/evaluate.py
+```
+
+That command reads `models/model_a.keras`, `models/model_b.keras` and `models/model_c.keras` by default, and writes everything under `evaluation/results/`:
+
+- `evaluation/results/model_a/`, `model_b/`, `model_c/`: `metrics.json` (every scalar, the per-class table and the confusion matrix), `classification_report.csv`, `confusion_matrix.png`, `confusion_matrix_normalized.png`, `roc_curve.png`, and `predictions.csv` with one row per test image.
+- `evaluation/results/errors/<model>_worst.csv`: the 20 lowest-confidence mistakes for each model.
+- `evaluation/results/summary.csv`: the headline metrics of the three models side by side.
+
+Model files are git-ignored, so they are not in the repository. If a model is missing, name the ones you have with `--model NAME=PATH`. `evaluation/README.md` documents every option and every output file.
+
+### Reproducing the results
+
+The images and the trained models live in Colab, not in the repository. Paste the cell from the "Run it in Colab" section of [`evaluation/README.md`](evaluation/README.md#run-it-in-colab): it clones the repository, downloads the saved Model B and Model C from the shared Drive folder, finds the folder that holds the 39 class folders, runs `src/evaluate.py` on the test split, and zips `evaluation/results/` for download.
 
 ## Team Roles
 
