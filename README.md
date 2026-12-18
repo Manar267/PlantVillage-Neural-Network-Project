@@ -76,7 +76,7 @@ The images and the trained models live in Colab, not in the repository. Paste th
 ## Repository layout
 - `data/`: local dataset files; dataset contents are not committed to Git.
 - `notebooks/`: exploratory analysis.
-- `src/data/`: data loading and preprocessing.
+- `src/data.py`: data loading, cleaning, splitting and preprocessing.
 - `src/models/`: model architectures.
 - `src/experiments/`: controlled experiment runner and logging.
 - `configs/`: shared configuration.
