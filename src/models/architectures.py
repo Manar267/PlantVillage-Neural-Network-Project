@@ -18,7 +18,9 @@ name the saved models were built with: the config inside a ``.keras`` file asks 
 ``Could not locate class 'VGGPreprocess'`` even when the class exists in this module.
 
 ``CUSTOM_OBJECTS`` is what ``src/evaluate.py`` and ``src/predict.py`` pass to
-``load_model`` as a second route to the same classes.
+``load_model``, and it carries both the plain and the package-qualified name of
+each class, so the lookup succeeds whether or not the registry was populated in
+the process that loads the file.
 
 The three ``build_*`` functions are placeholders: the architectures that were
 actually trained are defined in ``notebooks/model_architect_B_C (1).ipynb`` and
@@ -75,7 +77,24 @@ class VGG16Preprocessing(VGGPreprocess):
 CUSTOM_OBJECTS = {
     "VGGPreprocess": VGGPreprocess,
     "VGG16Preprocessing": VGG16Preprocessing,
+    # The saved configs record the package-qualified name, and load_model checks
+    # custom_objects before it consults the global registry. Offering both keys
+    # means the lookup succeeds even in a process where the decorator above
+    # never ran, which is the case whenever the module was already imported
+    # before the file was edited.
+    "plantvillage>VGGPreprocess": VGGPreprocess,
+    "plantvillage>VGG16Preprocessing": VGG16Preprocessing,
 }
+
+
+def _register_custom_objects():
+    """Also put every CUSTOM_OBJECTS name in the process-wide Keras registry."""
+    registry = tf.keras.saving.get_custom_objects()
+    for name, cls in CUSTOM_OBJECTS.items():
+        registry.setdefault(name, cls)
+
+
+_register_custom_objects()
 
 
 def build_custom_cnn(*args, **kwargs):
