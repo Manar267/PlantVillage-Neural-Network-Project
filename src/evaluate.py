@@ -102,9 +102,9 @@ preprocess_image = TRAINING_DATA.preprocess_image
 create_dataset = TRAINING_DATA.create_dataset
 
 DEFAULT_MODELS = (
-    ("model_a", "models/model_a.keras"),
-    ("model_b", "models/model_b.keras"),
-    ("model_c", "models/model_c.keras"),
+    ("model_a", "models/model_a_best.keras"),
+    ("model_b", "models/model_b_seed42.keras"),
+    ("model_c", "models/model_c_224px_lr1e-05_seed42.keras"),
 )
 DEFAULT_TEST_CSV = "data/processed/test.csv"
 DEFAULT_LABEL_CLASSES = "data/processed/label_classes.json"
@@ -284,28 +284,60 @@ def pretty_class_name(name: str) -> str:
     return " ".join(str(name).replace("___", ": ").replace("_", " ").split())
 
 
-def build_test_dataset(frame: pd.DataFrame, batch_size: int):
+def build_test_dataset(frame: pd.DataFrame, batch_size: int, image_size: int = IMG_SIZE):
     """One tf.data pipeline over the shared test rows, in file order, no shuffle.
 
-    ``create_dataset`` and ``preprocess_image`` come from src/data.py, so the
-    images go through the identical decode -> float32 -> 0-1 -> 224x224 path
-    that training used.
+    The decode and the 0-1 scaling always come from src/data.py, so training and
+    inference cannot drift apart. The final resize follows the saved model: Model
+    C was built for 224x224, Model A and Model B for 128x128, and a model fed the
+    wrong size would be scored on garbage.
     """
     labels = frame["label_index"].to_numpy(dtype=np.int32)
     paths = pd.DataFrame({"image_path": frame["resolved_path"].to_numpy()})
-    dataset = create_dataset(paths, labels, batch_size=batch_size, shuffle=False)
+
+    if int(image_size) == IMG_SIZE:
+        dataset = create_dataset(paths, labels, batch_size=batch_size, shuffle=False)
+        return dataset, labels
+
+    def to_model_size(image, label):
+        image = tf.image.resize(image, [int(image_size), int(image_size)])
+        image = tf.ensure_shape(image, [int(image_size), int(image_size), 3])
+        return image, label
+
+    dataset = tf.data.Dataset.from_tensor_slices((paths["image_path"].to_numpy(), labels))
+    dataset = dataset.map(
+        lambda path, label: (preprocess_image(path), label),
+        num_parallel_calls=tf.data.AUTOTUNE,
+    )
+    dataset = dataset.map(to_model_size, num_parallel_calls=tf.data.AUTOTUNE)
+    dataset = dataset.batch(batch_size).prefetch(tf.data.AUTOTUNE)
     return dataset, labels
 
 
-def predict_probabilities(model, dataset, n_classes: int, model_name: str, n_samples: int):
+def model_input_size(model, name: str) -> int:
+    """The H x W the saved model was built for, read from the model itself."""
+    shape = model.input_shape
+    if isinstance(shape, list):
+        shape = shape[0]
+    if len(shape) != 4:
+        raise SystemExit(f"{name}: expected an image input, got shape {shape}.")
+    height, width = int(shape[1]), int(shape[2])
+    if height != width:
+        raise SystemExit(f"{name}: non-square input {shape}; this script assumes square images.")
+    return height
+
+
+def predict_probabilities(model, dataset, n_classes: int, model_name: str, n_samples: int,
+                          image_size: int = IMG_SIZE):
     """Run the model over the test dataset and return (probabilities, was_softmaxed)."""
     input_shape = model.input_shape
     if isinstance(input_shape, list):
         input_shape = input_shape[0]
-    if tuple(input_shape[1:3]) != (IMG_SIZE, IMG_SIZE):
+    if tuple(input_shape[1:3]) != (int(image_size), int(image_size)):
         raise SystemExit(
-            f"{model_name}: model input shape is {input_shape} but src/data.py feeds "
-            f"{(IMG_SIZE, IMG_SIZE, 3)}. Retrain or resize consistently; evaluation would be meaningless."
+            f"{model_name}: model input shape is {input_shape} but the dataset fed to it is "
+            f"{(image_size, image_size, 3)}. The dataset is built from the model's own input size, "
+            "so the model changed between loading and inference."
         )
 
     probabilities = np.asarray(model.predict(dataset, verbose=0), dtype=np.float64)
@@ -631,7 +663,8 @@ def write_worst_errors(predictions, path, k):
 
 
 def build_metrics_payload(name, model_path, test_csv, dataset_root, frame, class_names,
-                          info, metrics, seed, seed_source, batch_size, was_softmaxed):
+                          info, metrics, seed, seed_source, batch_size, was_softmaxed,
+                          image_size=IMG_SIZE):
     scalars = {
         key: value
         for key, value in metrics.items()
@@ -656,7 +689,8 @@ def build_metrics_payload(name, model_path, test_csv, dataset_root, frame, class
             "source": "training pipeline: preprocess_image + create_dataset (decode -> float32 -> 0-1 -> resize)",
             "module": PREPROCESSING_MODULE,
             "metadata_file": DEFAULT_PREPROCESSING_INFO,
-            "image_size": [IMG_SIZE, IMG_SIZE],
+            "image_size": [int(image_size), int(image_size)],
+            "metadata_image_size": [IMG_SIZE, IMG_SIZE],
             "normalization": info.get("normalization"),
         },
         "probabilities_were_softmaxed": was_softmaxed,
@@ -677,9 +711,12 @@ def evaluate_one_model(name, model_path, abs_model, frame, class_names, info, ar
     print(f"[{name}] loading model: {abs_model}")
     model = load_keras_model(abs_model, name)
 
-    dataset, y_true = build_test_dataset(frame, args.batch_size)
+    image_size = model_input_size(model, name)
+    print(f"[{name}] input size {image_size}x{image_size}")
+
+    dataset, y_true = build_test_dataset(frame, args.batch_size, image_size)
     probabilities, was_softmaxed = predict_probabilities(
-        model, dataset, len(class_names), name, len(frame)
+        model, dataset, len(class_names), name, len(frame), image_size
     )
     metrics, roc_curves = compute_metrics(y_true, probabilities, class_names)
 
@@ -705,7 +742,7 @@ def evaluate_one_model(name, model_path, abs_model, frame, class_names, info, ar
 
     payload = build_metrics_payload(
         name, model_path, args.test_csv, args.dataset_root, frame, class_names,
-        info, metrics, seed, seed_source, args.batch_size, was_softmaxed,
+        info, metrics, seed, seed_source, args.batch_size, was_softmaxed, image_size,
     )
     with open(os.path.join(model_dir, "metrics.json"), "w", encoding="utf-8") as handle:
         json.dump(payload, handle, indent=2)
@@ -822,7 +859,10 @@ def main(argv=None):
         f"Test set: {len(frame)} images, {len(class_names)} classes, file order preserved "
         f"({args.test_csv}); dataset root {dataset_root}"
     )
-    print(f"Preprocessing: {PREPROCESSING_MODULE} ({IMG_SIZE}x{IMG_SIZE} RGB, 0-1) | seed {seed} ({seed_source})")
+    print(
+        f"Preprocessing: {PREPROCESSING_MODULE} (decode -> 0-1 -> resize to each model's own size; "
+        f"src/data.py IMG_SIZE={IMG_SIZE}) | seed {seed} ({seed_source})"
+    )
 
     rows = []
     for name, model_path, abs_model in models:
