@@ -1,0 +1,42 @@
+class,readable_name,precision,recall,f1,support
+Apple___Apple_scab,Apple: Apple scab,0.440000,0.936170,0.598639,94
+Apple___Black_rot,Apple: Black rot,0.789474,0.645161,0.710059,93
+Apple___Cedar_apple_rust,Apple: Cedar apple rust,0.765957,0.878049,0.818182,41
+Apple___healthy,Apple: healthy,0.666667,0.702041,0.683897,245
+Background_without_leaves,Background without leaves,0.555957,0.900585,0.687500,171
+Blueberry___healthy,Blueberry: healthy,0.553086,0.991150,0.709984,226
+Cherry___Powdery_mildew,Cherry: Powdery mildew,0.944828,0.867089,0.904290,158
+Cherry___healthy,Cherry: healthy,1.000000,0.414062,0.585635,128
+Corn___Cercospora_leaf_spot Gray_leaf_spot,Corn: Cercospora leaf spot Gray leaf spot,0.432258,0.870130,0.577586,77
+Corn___Common_rust,Corn: Common rust,0.924731,0.960894,0.942466,179
+Corn___Northern_Leaf_Blight,Corn: Northern Leaf Blight,0.820513,0.653061,0.727273,147
+Corn___healthy,Corn: healthy,0.982456,0.960000,0.971098,175
+Grape___Black_rot,Grape: Black rot,0.597222,0.728814,0.656489,177
+Grape___Esca_(Black_Measles),Grape: Esca (Black Measles),0.881818,0.937198,0.908665,207
+Grape___Leaf_blight_(Isariopsis_Leaf_Spot),Grape: Leaf blight (Isariopsis Leaf Spot),0.341202,0.981481,0.506369,162
+Grape___healthy,Grape: healthy,0.524752,0.828125,0.642424,64
+Orange___Haunglongbing_(Citrus_greening),Orange: Haunglongbing (Citrus greening),0.964912,0.865617,0.912572,826
+Peach___Bacterial_spot,Peach: Bacterial spot,0.824324,0.709302,0.762500,344
+Peach___healthy,Peach: healthy,1.000000,0.666667,0.800000,54
+"Pepper,_bell___Bacterial_spot","Pepper, bell: Bacterial spot",0.531120,0.853333,0.654731,150
+"Pepper,_bell___healthy","Pepper, bell: healthy",0.811159,0.851351,0.830769,222
+Potato___Early_blight,Potato: Early blight,0.370466,0.953333,0.533582,150
+Potato___Late_blight,Potato: Late blight,0.692308,0.420000,0.522822,150
+Potato___healthy,Potato: healthy,1.000000,0.086957,0.160000,23
+Raspberry___healthy,Raspberry: healthy,0.903846,0.854545,0.878505,55
+Soybean___healthy,Soybean: healthy,0.956169,0.770942,0.853623,764
+Squash___Powdery_mildew,Squash: Powdery mildew,0.881533,0.916667,0.898757,276
+Strawberry___Leaf_scorch,Strawberry: Leaf scorch,0.470760,0.964072,0.632613,167
+Strawberry___healthy,Strawberry: healthy,0.487395,0.852941,0.620321,68
+Tomato___Bacterial_spot,Tomato: Bacterial spot,0.991803,0.379310,0.548753,319
+Tomato___Early_blight,Tomato: Early blight,0.368794,0.693333,0.481481,150
+Tomato___Late_blight,Tomato: Late blight,0.628253,0.592982,0.610108,285
+Tomato___Leaf_Mold,Tomato: Leaf Mold,0.787879,0.545455,0.644628,143
+Tomato___Septoria_leaf_spot,Tomato: Septoria leaf spot,0.731884,0.381132,0.501241,265
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato: Spider mites Two-spotted spider mite,0.883721,0.151394,0.258503,251
+Tomato___Target_Spot,Tomato: Target Spot,1.000000,0.009524,0.018868,210
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato: Tomato Yellow Leaf Curl Virus,0.968208,0.833333,0.895722,804
+Tomato___Tomato_mosaic_virus,Tomato: Tomato mosaic virus,0.925926,0.446429,0.602410,56
+Tomato___healthy,Tomato: healthy,0.990476,0.436975,0.606414,238
+macro avg,macro avg,0.753637,0.704862,0.663064,8314
+weighted avg,weighted avg,0.810990,0.721915,0.715709,8314
