@@ -1,0 +1,51 @@
+true,predicted,count,pct_of_true_class
+Tomato___Late_blight,Tomato___Early_blight,14,4.9
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,11,1.4
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,8,1.0
+Tomato___Target_Spot,Tomato___Septoria_leaf_spot,8,3.8
+Tomato___Early_blight,Tomato___Bacterial_spot,7,4.7
+Tomato___Late_blight,Potato___Late_blight,6,2.1
+Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,5,3.4
+Tomato___Septoria_leaf_spot,Tomato___Bacterial_spot,4,1.5
+Tomato___Early_blight,Tomato___Target_Spot,4,2.7
+Tomato___Septoria_leaf_spot,Tomato___Target_Spot,4,1.5
+Tomato___Septoria_leaf_spot,Tomato___Tomato_mosaic_virus,4,1.5
+Potato___Late_blight,Tomato___Late_blight,4,2.7
+Soybean___healthy,"Pepper,_bell___healthy",3,0.4
+Peach___Bacterial_spot,Peach___healthy,3,0.9
+Tomato___Target_Spot,Tomato___healthy,3,1.4
+Tomato___Early_blight,Tomato___Tomato_mosaic_virus,3,2.0
+Tomato___Early_blight,Tomato___Septoria_leaf_spot,3,2.0
+Grape___Black_rot,Grape___Esca_(Black_Measles),2,1.1
+Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,2,0.9
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Tomato_mosaic_virus,2,0.8
+Tomato___Septoria_leaf_spot,Tomato___Leaf_Mold,2,0.8
+Tomato___Septoria_leaf_spot,Tomato___Spider_mites Two-spotted_spider_mite,2,0.8
+Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Late_blight,2,0.2
+Tomato___Septoria_leaf_spot,Tomato___Early_blight,2,0.8
+Tomato___Early_blight,Tomato___Late_blight,2,1.3
+Tomato___Leaf_Mold,Tomato___Bacterial_spot,2,1.4
+Soybean___healthy,Blueberry___healthy,2,0.3
+Corn___Cercospora_leaf_spot Gray_leaf_spot,Corn___Northern_Leaf_Blight,2,2.6
+Apple___healthy,Cherry___healthy,1,0.4
+Apple___healthy,Peach___healthy,1,0.4
+Corn___Northern_Leaf_Blight,Corn___healthy,1,0.7
+Orange___Haunglongbing_(Citrus_greening),Tomato___Spider_mites Two-spotted_spider_mite,1,0.1
+"Pepper,_bell___Bacterial_spot",Tomato___Septoria_leaf_spot,1,0.7
+"Pepper,_bell___healthy",Soybean___healthy,1,0.5
+Soybean___healthy,Tomato___healthy,1,0.1
+Soybean___healthy,Potato___healthy,1,0.1
+Potato___Late_blight,Potato___healthy,1,0.7
+Potato___Late_blight,Tomato___Early_blight,1,0.7
+Potato___Late_blight,Potato___Early_blight,1,0.7
+Tomato___Bacterial_spot,Tomato___Early_blight,1,0.3
+Tomato___Early_blight,Tomato___Spider_mites Two-spotted_spider_mite,1,0.7
+Tomato___Early_blight,Tomato___Tomato_Yellow_Leaf_Curl_Virus,1,0.7
+Tomato___Leaf_Mold,Tomato___Tomato_mosaic_virus,1,0.7
+Tomato___Leaf_Mold,Tomato___Septoria_leaf_spot,1,0.7
+Tomato___Leaf_Mold,Potato___healthy,1,0.7
+Tomato___Late_blight,Tomato___Tomato_Yellow_Leaf_Curl_Virus,1,0.4
+Tomato___Late_blight,Tomato___Bacterial_spot,1,0.4
+Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Target_Spot,1,0.4
+Tomato___Target_Spot,Tomato___Bacterial_spot,1,0.5
+Tomato___Target_Spot,Tomato___Early_blight,1,0.5

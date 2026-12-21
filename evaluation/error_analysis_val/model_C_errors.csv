@@ -1,0 +1,139 @@
+image,true,predicted,confidence
+Corn___Northern_Leaf_Blight/image (736).jpg,Corn___Northern_Leaf_Blight,Corn___healthy,0.99901915
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (240).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,0.9933769
+Soybean___healthy/image (2046).JPG,Soybean___healthy,Blueberry___healthy,0.9905191
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (4338).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,0.9746347
+Tomato___Early_blight/image (300).JPG,Tomato___Early_blight,Tomato___Bacterial_spot,0.96881706
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (3014).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.96786803
+Corn___Northern_Leaf_Blight/image (895).JPG,Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,0.964298
+Apple___healthy/image (1524).JPG,Apple___healthy,Cherry___healthy,0.94599813
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (1363).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,0.94169736
+Grape___Black_rot/image (1165).JPG,Grape___Black_rot,Grape___Esca_(Black_Measles),0.93959874
+Tomato___Late_blight/image (1543).JPG,Tomato___Late_blight,Potato___Late_blight,0.92902416
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (148).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.9277645
+Tomato___Septoria_leaf_spot/image (1499).JPG,Tomato___Septoria_leaf_spot,Tomato___Tomato_mosaic_virus,0.92208725
+Tomato___Early_blight/image (873).JPG,Tomato___Early_blight,Tomato___Target_Spot,0.92137235
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (2227).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.919503
+Corn___Northern_Leaf_Blight/image (593).jpg,Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,0.91234905
+Tomato___Early_blight/image (240).JPG,Tomato___Early_blight,Tomato___Septoria_leaf_spot,0.91137314
+Tomato___Septoria_leaf_spot/image (48).JPG,Tomato___Septoria_leaf_spot,Tomato___Leaf_Mold,0.9099046
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (2834).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.90908754
+Peach___Bacterial_spot/image (2234).JPG,Peach___Bacterial_spot,Peach___healthy,0.9067713
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (4060).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.90511066
+Corn___Northern_Leaf_Blight/image (532).JPG,Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,0.90426433
+Tomato___Late_blight/image (1741).JPG,Tomato___Late_blight,Potato___Late_blight,0.8990044
+Peach___Bacterial_spot/image (1028).JPG,Peach___Bacterial_spot,Peach___healthy,0.89524305
+Tomato___Late_blight/image (1034).JPG,Tomato___Late_blight,Tomato___Early_blight,0.8859827
+Tomato___Septoria_leaf_spot/image (1526).JPG,Tomato___Septoria_leaf_spot,Tomato___Early_blight,0.8779147
+Tomato___Early_blight/image (748).JPG,Tomato___Early_blight,Tomato___Tomato_mosaic_virus,0.8721341
+Tomato___Late_blight/image (661).JPG,Tomato___Late_blight,Potato___Late_blight,0.8714871
+Tomato___Late_blight/image (360).JPG,Tomato___Late_blight,Tomato___Bacterial_spot,0.8685289
+Tomato___Early_blight/image (713).JPG,Tomato___Early_blight,Tomato___Septoria_leaf_spot,0.8539302
+Tomato___Late_blight/image (1626).JPG,Tomato___Late_blight,Tomato___Early_blight,0.85272187
+Tomato___Early_blight/image (765).JPG,Tomato___Early_blight,Tomato___Target_Spot,0.85204536
+Potato___Late_blight/image (963).JPG,Potato___Late_blight,Tomato___Late_blight,0.8418197
+Orange___Haunglongbing_(Citrus_greening)/image (3759).JPG,Orange___Haunglongbing_(Citrus_greening),Tomato___Spider_mites Two-spotted_spider_mite,0.83746994
+Tomato___Late_blight/image (1602).JPG,Tomato___Late_blight,Tomato___Early_blight,0.8374066
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (3579).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,0.8299311
+Tomato___Early_blight/image (69).JPG,Tomato___Early_blight,Tomato___Tomato_Yellow_Leaf_Curl_Virus,0.8274243
+Tomato___Target_Spot/image (841).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.8269772
+Soybean___healthy/image (3471).JPG,Soybean___healthy,Potato___healthy,0.8204836
+Tomato___Septoria_leaf_spot/image (800).JPG,Tomato___Septoria_leaf_spot,Tomato___Target_Spot,0.81417805
+Tomato___Target_Spot/image (742).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.8128825
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (79).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,0.8094583
+Tomato___Target_Spot/image (258).JPG,Tomato___Target_Spot,Tomato___healthy,0.795769
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (4285).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.7896574
+Tomato___Target_Spot/image (92).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.784946
+Tomato___Early_blight/image (701).JPG,Tomato___Early_blight,Tomato___Bacterial_spot,0.78262866
+Tomato___Late_blight/image (1516).JPG,Tomato___Late_blight,Tomato___Early_blight,0.7785215
+Tomato___Septoria_leaf_spot/image (1129).JPG,Tomato___Septoria_leaf_spot,Tomato___Tomato_mosaic_virus,0.7783862
+Tomato___Septoria_leaf_spot/image (40).JPG,Tomato___Septoria_leaf_spot,Tomato___Target_Spot,0.7753525
+Tomato___Spider_mites Two-spotted_spider_mite/image (648).JPG,Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Target_Spot,0.7750277
+Tomato___Leaf_Mold/image (509).JPG,Tomato___Leaf_Mold,Tomato___Bacterial_spot,0.76256037
+Apple___healthy/image (640).JPG,Apple___healthy,Peach___healthy,0.7625157
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (2265).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.7589176
+Grape___Black_rot/image (37).JPG,Grape___Black_rot,Grape___Esca_(Black_Measles),0.7519567
+Tomato___Septoria_leaf_spot/image (167).JPG,Tomato___Septoria_leaf_spot,Tomato___Leaf_Mold,0.7353372
+Tomato___Late_blight/image (573).JPG,Tomato___Late_blight,Tomato___Early_blight,0.7348655
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (1034).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.7292416
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (2164).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.72375137
+Tomato___Early_blight/image (805).JPG,Tomato___Early_blight,Tomato___Tomato_mosaic_virus,0.71911424
+Corn___Cercospora_leaf_spot Gray_leaf_spot/image (319).JPG,Corn___Cercospora_leaf_spot Gray_leaf_spot,Corn___Northern_Leaf_Blight,0.71657145
+Tomato___Late_blight/image (1673).JPG,Tomato___Late_blight,Potato___Late_blight,0.7064715
+Tomato___Spider_mites Two-spotted_spider_mite/image (1201).JPG,Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Tomato_mosaic_virus,0.69988316
+Tomato___Septoria_leaf_spot/image (88).JPG,Tomato___Septoria_leaf_spot,Tomato___Bacterial_spot,0.69886434
+Corn___Cercospora_leaf_spot Gray_leaf_spot/image (360).JPG,Corn___Cercospora_leaf_spot Gray_leaf_spot,Corn___Northern_Leaf_Blight,0.695809
+Tomato___Early_blight/image (97).JPG,Tomato___Early_blight,Tomato___Late_blight,0.6943399
+Tomato___Target_Spot/image (983).JPG,Tomato___Target_Spot,Tomato___healthy,0.6879091
+Tomato___Septoria_leaf_spot/image (1385).JPG,Tomato___Septoria_leaf_spot,Tomato___Bacterial_spot,0.68345815
+Corn___Northern_Leaf_Blight/image (719).JPG,Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,0.67139846
+Soybean___healthy/image (2425).JPG,Soybean___healthy,"Pepper,_bell___healthy",0.6697015
+Tomato___Septoria_leaf_spot/image (1554).JPG,Tomato___Septoria_leaf_spot,Tomato___Target_Spot,0.6691335
+Tomato___Target_Spot/image (904).JPG,Tomato___Target_Spot,Tomato___Early_blight,0.6616592
+Potato___Late_blight/image (920).JPG,Potato___Late_blight,Tomato___Late_blight,0.6592093
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (715).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Late_blight,0.6588
+Tomato___Septoria_leaf_spot/image (13).JPG,Tomato___Septoria_leaf_spot,Tomato___Bacterial_spot,0.657999
+Soybean___healthy/image (3685).JPG,Soybean___healthy,"Pepper,_bell___healthy",0.65770113
+Tomato___Late_blight/image (1546).JPG,Tomato___Late_blight,Tomato___Early_blight,0.65603524
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (1012).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.6443367
+Peach___Bacterial_spot/image (397).JPG,Peach___Bacterial_spot,Peach___healthy,0.63633746
+Tomato___Septoria_leaf_spot/image (538).JPG,Tomato___Septoria_leaf_spot,Tomato___Spider_mites Two-spotted_spider_mite,0.63157594
+Tomato___Leaf_Mold/image (436).JPG,Tomato___Leaf_Mold,Tomato___Septoria_leaf_spot,0.6312808
+Soybean___healthy/image (1126).JPG,Soybean___healthy,Blueberry___healthy,0.62133366
+Tomato___Late_blight/image (1570).JPG,Tomato___Late_blight,Tomato___Early_blight,0.6194025
+Potato___Late_blight/image (972).JPG,Potato___Late_blight,Potato___Early_blight,0.6167291
+Tomato___Early_blight/image (108).JPG,Tomato___Early_blight,Tomato___Late_blight,0.61576074
+Tomato___Target_Spot/image (35).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.6035345
+Tomato___Target_Spot/image (174).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.5941997
+Tomato___Target_Spot/image (774).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.5934838
+Tomato___Late_blight/image (1552).JPG,Tomato___Late_blight,Tomato___Early_blight,0.5874848
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (2701).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Late_blight,0.5859309
+Tomato___Leaf_Mold/image (166).JPG,Tomato___Leaf_Mold,Tomato___Tomato_mosaic_virus,0.5812241
+"Pepper,_bell___healthy/image (229).JPG","Pepper,_bell___healthy",Soybean___healthy,0.5806849
+Potato___Late_blight/image (132).JPG,Potato___Late_blight,Tomato___Early_blight,0.57917136
+Soybean___healthy/image (1861).JPG,Soybean___healthy,"Pepper,_bell___healthy",0.5780351
+Tomato___Early_blight/image (623).JPG,Tomato___Early_blight,Tomato___Bacterial_spot,0.57754815
+Tomato___Target_Spot/image (6).JPG,Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,0.56804377
+Tomato___Septoria_leaf_spot/image (784).JPG,Tomato___Septoria_leaf_spot,Tomato___Target_Spot,0.56474507
+Tomato___Target_Spot/image (574).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.5638405
+Tomato___Late_blight/image (867).JPG,Tomato___Late_blight,Tomato___Early_blight,0.56091267
+Tomato___Bacterial_spot/image (128).JPG,Tomato___Bacterial_spot,Tomato___Early_blight,0.5600758
+Tomato___Late_blight/image (1210).JPG,Tomato___Late_blight,Tomato___Early_blight,0.5595022
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (201).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,0.55878055
+Tomato___Septoria_leaf_spot/image (452).JPG,Tomato___Septoria_leaf_spot,Tomato___Early_blight,0.55495626
+Tomato___Leaf_Mold/image (553).JPG,Tomato___Leaf_Mold,Potato___healthy,0.55455333
+Soybean___healthy/image (800).JPG,Soybean___healthy,Tomato___healthy,0.55403054
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (1397).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,0.5524514
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (1912).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,0.5481307
+Potato___Late_blight/image (450).JPG,Potato___Late_blight,Potato___healthy,0.5435653
+Corn___Northern_Leaf_Blight/image (524).JPG,Corn___Northern_Leaf_Blight,Corn___Cercospora_leaf_spot Gray_leaf_spot,0.543424
+Tomato___Septoria_leaf_spot/image (865).JPG,Tomato___Septoria_leaf_spot,Tomato___Bacterial_spot,0.5413294
+Tomato___Early_blight/image (598).JPG,Tomato___Early_blight,Tomato___Tomato_mosaic_virus,0.5368201
+Tomato___Target_Spot/image (44).JPG,Tomato___Target_Spot,Tomato___healthy,0.52982736
+Tomato___Spider_mites Two-spotted_spider_mite/image (408).JPG,Tomato___Spider_mites Two-spotted_spider_mite,Tomato___Tomato_mosaic_virus,0.529763
+Tomato___Early_blight/image (761).JPG,Tomato___Early_blight,Tomato___Bacterial_spot,0.52974534
+Tomato___Late_blight/image (1735).JPG,Tomato___Late_blight,Tomato___Early_blight,0.52872103
+Tomato___Early_blight/image (286).JPG,Tomato___Early_blight,Tomato___Bacterial_spot,0.5229522
+Tomato___Early_blight/image (959).JPG,Tomato___Early_blight,Tomato___Target_Spot,0.5216778
+Tomato___Early_blight/image (867).JPG,Tomato___Early_blight,Tomato___Bacterial_spot,0.52064157
+Potato___Late_blight/image (665).JPG,Potato___Late_blight,Tomato___Late_blight,0.5184753
+Tomato___Target_Spot/image (419).JPG,Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,0.5121348
+Potato___Late_blight/image (196).JPG,Potato___Late_blight,Tomato___Late_blight,0.50893956
+Tomato___Early_blight/image (285).JPG,Tomato___Early_blight,Tomato___Spider_mites Two-spotted_spider_mite,0.50859594
+Tomato___Tomato_Yellow_Leaf_Curl_Virus/image (1635).JPG,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,0.50779235
+Tomato___Late_blight/image (925).JPG,Tomato___Late_blight,Tomato___Early_blight,0.5075558
+Tomato___Late_blight/image (1689).JPG,Tomato___Late_blight,Tomato___Tomato_Yellow_Leaf_Curl_Virus,0.5010457
+Tomato___Late_blight/image (519).JPG,Tomato___Late_blight,Tomato___Early_blight,0.49965698
+Tomato___Late_blight/image (23).JPG,Tomato___Late_blight,Tomato___Early_blight,0.49824083
+Tomato___Septoria_leaf_spot/image (1280).JPG,Tomato___Septoria_leaf_spot,Tomato___Spider_mites Two-spotted_spider_mite,0.47922888
+Tomato___Early_blight/image (333).JPG,Tomato___Early_blight,Tomato___Bacterial_spot,0.45040572
+Tomato___Late_blight/image (1147).JPG,Tomato___Late_blight,Potato___Late_blight,0.44675925
+Tomato___Early_blight/image (822).JPG,Tomato___Early_blight,Tomato___Target_Spot,0.4424809
+Tomato___Septoria_leaf_spot/image (1074).JPG,Tomato___Septoria_leaf_spot,Tomato___Tomato_mosaic_virus,0.42583135
+Tomato___Target_Spot/image (308).JPG,Tomato___Target_Spot,Tomato___Bacterial_spot,0.4216958
+Tomato___Target_Spot/image (1196).JPG,Tomato___Target_Spot,Tomato___Septoria_leaf_spot,0.4090375
+Tomato___Leaf_Mold/image (176).JPG,Tomato___Leaf_Mold,Tomato___Bacterial_spot,0.38616326
+Tomato___Early_blight/image (917).JPG,Tomato___Early_blight,Tomato___Septoria_leaf_spot,0.3734319
+Tomato___Septoria_leaf_spot/image (1359).JPG,Tomato___Septoria_leaf_spot,Tomato___Tomato_mosaic_virus,0.37247628
+Tomato___Late_blight/image (157).JPG,Tomato___Late_blight,Potato___Late_blight,0.3032624
+"Pepper,_bell___Bacterial_spot/image (986).JPG","Pepper,_bell___Bacterial_spot",Tomato___Septoria_leaf_spot,0.27752557
