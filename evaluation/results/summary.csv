@@ -1,0 +1,4 @@
+model_name,model_path,accuracy,top3_accuracy,macro_precision,macro_recall,macro_f1,weighted_precision,weighted_recall,weighted_f1,roc_auc_macro_ovr,roc_auc_weighted_ovr,roc_auc_micro_ovr,n_samples,n_classes,timestamp
+model_a,models/model_a_best.keras,0.721915,0.891268,0.753637,0.704862,0.663064,0.810990,0.721915,0.715709,0.990910,0.990860,0.985802,8314,39,2026-12-21T18:24:20+00:00
+model_b,models/model_b_seed42.keras,0.893433,0.980274,0.864553,0.897000,0.873519,0.902858,0.893433,0.893855,0.997580,0.997496,0.998488,8314,39,2026-12-21T18:02:52+00:00
+model_c,models/model_c_224px_lr1e-05_seed42.keras,0.980996,0.998917,0.975009,0.982224,0.978324,0.981485,0.980996,0.981014,0.999874,0.999879,0.999939,8314,39,2026-12-21T18:03:58+00:00
