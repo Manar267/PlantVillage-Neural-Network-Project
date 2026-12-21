@@ -7,7 +7,7 @@
 Rodina Mahmoud Adel Ghanem · Manar Samir · Haneen Wael Abdelhamed · Jana El-Manzalawy
 AIE231 Neural Networks · Alamein International University · December 2026
 
-> The headline: a fine-tuned VGG16 reaches **0.9774 validation accuracy and 0.9713 Macro-F1**, 25 accuracy points above the same kind of network trained from scratch, and 2 points above its own frozen base.
+> The headline: a fine-tuned VGG16 reaches **0.9774 validation accuracy and 0.9713 Macro-F1**, 26 accuracy points above the same kind of network trained from scratch, and 2 points above its own frozen base.
 
 ## Slide 2 — Problem and metric (rubric 1.1, 1.2)
 
@@ -55,7 +55,7 @@ Four rules, all visible in `src/data.py`:
 | Logistic regression, 32x32 pixels | validation | 0.5870 | 0.4574 |
 | Logistic regression, 32x32 pixels | test | 0.5970 | 0.4944 |
 
-A linear model on raw pixels gets a little over half the classes right. That is the number every deep model has to beat, and it is why a 0.71 from-scratch CNN is a real result rather than a failure.
+A linear model on raw pixels gets a little over half the classes right. That is the number every deep model has to beat, and it is why a 0.72 from-scratch CNN is a real result rather than a failure.
 
 The trivial baseline is implemented; its number was not logged, and we say so rather than inventing one.
 
@@ -67,8 +67,8 @@ The trivial baseline is implemented; its number was not logged, and we say so ra
 | Input | 128 | 128 | 224 |
 | Parameters | **399,879** | **14,856,039** | **14,856,039** |
 | Trainable | 399,879 | **141,351** | **7,220,775** |
-| Val accuracy | 0.7119 | 0.9583 | **0.9774** |
-| Val Macro-F1 | 0.6552 | 0.9473 | **0.9713** |
+| Accuracy | **0.7219** (test) | 0.9583 (val) | **0.9774** (val) |
+| Macro-F1 | **0.6631** (test) | 0.9473 (val) | **0.9713** (val) |
 
 Every layer is computed by formula and **asserted against Keras** — the script exits if a single layer disagrees. Conv: (F·F·C_in + 1) × filters. Dense: in × units + units. BatchNorm: 4 × channels.
 
@@ -119,7 +119,7 @@ A change counts only if it beats **twice the seed standard deviation**. Everythi
 
 | Model | Accuracy | Macro-F1 | Gap |
 |---|---:|---:|---:|
-| A, from scratch | 0.7119 | 0.6552 | **0.0567** |
+| A, from scratch (test) | 0.7219 | 0.6631 | **0.0588** |
 | B, frozen VGG16 | 0.9583 | 0.9473 | 0.0110 |
 | C, fine-tuned | 0.9774 | 0.9713 | **0.0061** |
 

@@ -7,7 +7,7 @@ date: "Alamein International University, Faculty of Computer Science and Enginee
 
 ## Abstract
 
-We classify plant leaf images into 39 species and disease classes on PlantVillage, a 55,425-image dataset that is imbalanced and visually repetitive. The task matters because a missed infection is expensive and a false alarm is not: the metric is Macro-F1, chosen so that the small classes count as much as the large ones. We build a leakage-free stratified split, two baselines, and three Keras models of increasing sophistication: a custom CNN trained from scratch, a frozen VGG16 with a trained classification head, and the same network with block5 fine-tuned at a small learning rate. The custom CNN reaches 0.7116 test accuracy and 0.6573 Macro-F1. On the validation split, the frozen VGG16 reaches 0.9583 accuracy and 0.9473 Macro-F1, and fine-tuning block5 improves both to 0.9774 and 0.9713, improving 36 of the 39 classes. We report a one-factor-at-a-time study over learning rate, batch size and optimizer, thirteen ablation configurations with three seeds each, and the training curves behind them. Where a number was not measured, this report says so.
+We classify plant leaf images into 39 species and disease classes on PlantVillage, a 55,425-image dataset that is imbalanced and visually repetitive. The task matters because a missed infection is expensive and a false alarm is not: the metric is Macro-F1, chosen so that the small classes count as much as the large ones. We build a leakage-free stratified split, two baselines, and three Keras models of increasing sophistication: a custom CNN trained from scratch, a frozen VGG16 with a trained classification head, and the same network with block5 fine-tuned at a small learning rate. The custom CNN reaches 0.7219 test accuracy, 0.6631 Macro-F1 and 0.8913 top-3 accuracy. On the validation split, the frozen VGG16 reaches 0.9583 accuracy and 0.9473 Macro-F1, and fine-tuning block5 improves both to 0.9774 and 0.9713, improving 36 of the 39 classes. We report a one-factor-at-a-time study over learning rate, batch size and optimizer, thirteen ablation configurations with three seeds each, and the training curves behind them. Where a number was not measured, this report says so.
 
 ## 1. Introduction and problem statement
 
@@ -232,15 +232,15 @@ Table 9 puts the four models side by side. Validation numbers are the ones used 
 | Model | Input | Val accuracy | Val Macro-F1 | Test accuracy | Test Macro-F1 |
 |---|---|---:|---:|---:|---:|
 | Logistic regression baseline | 32x32 | 0.5870 | 0.4574 | 0.5970 | 0.4944 |
-| A: custom CNN from scratch | 128 | 0.7119 | 0.6552 | 0.7116 | 0.6573 |
+| A: custom CNN from scratch | 128 | not quoted | not quoted | 0.7219 | 0.6631 |
 | B: frozen VGG16 | 128 | 0.9583 | 0.9473 | not measured | not measured |
 | C: fine-tuned VGG16, block5 | 224 | 0.9774 | 0.9713 | not measured | not measured |
 
-: Table 9. Model comparison. Model A's four numbers are from `models/model_a_metrics.json`, produced by the Model A notebook; the evaluator re-scores the same file on the same rows. Model B and Model C were evaluated on the validation split only, and their test numbers are produced by `src/evaluate.py` rather than estimated here.
+: Table 9. Model comparison. Model A's test numbers come from `python src/evaluate.py` on the committed test split, recorded in `models/model_a_metrics.json`; its validation numbers are not quoted because the earlier metrics file for that model counted the split twice. Model B and Model C were evaluated on the validation split only, and their test numbers are produced by `src/evaluate.py` rather than estimated here.
 
-Three things follow from the table. Transfer learning is worth roughly 25 accuracy points over training the same kind of network from scratch, which is the expected result on a dataset this size and this visually repetitive. Fine-tuning the last block is worth another 2 points of accuracy and 2.4 points of Macro-F1 on top of the frozen base, at fifty times the trainable parameters. And the ranking is stable across both metrics, so the choice of final model does not depend on which one is quoted.
+Three things follow from the table. Transfer learning is worth roughly 26 accuracy points over training the same kind of network from scratch, which is the expected result on a dataset this size and this visually repetitive. That comparison spans two splits, Model A on test and Models B and C on validation, so it is indicative rather than exact; a gap that size is far outside what a split difference produces on 8,314 held-out rows. Fine-tuning the last block is worth another 2 points of accuracy and 2.4 points of Macro-F1 on top of the frozen base, at fifty times the trainable parameters. And the ranking is stable across both metrics, so the choice of final model does not depend on which one is quoted.
 
-The distance between accuracy and Macro-F1 is itself a measurement of how unevenly the models treat the small classes. For the custom CNN the gap is 0.0543, for the frozen VGG16 0.0110, and for the fine-tuned model 0.0061. In other words, the better the model, the closer its worst class is to its average class: the fine-tuned model has largely closed the imbalance gap that the from-scratch model never closed, and that is the effect the class weights and the metric were chosen to expose.
+The distance between accuracy and Macro-F1 is itself a measurement of how unevenly the models treat the small classes. For the custom CNN on the test split the gap is 0.0588; for the frozen VGG16 and the fine-tuned model on validation it is 0.0110 and 0.0061. In other words, the better the model, the closer its worst class is to its average class: the fine-tuned model has largely closed the imbalance gap that the from-scratch model never closed, and that is the effect the class weights and the metric were chosen to expose.
 
 ### 5.2 Test-set evaluation
 
@@ -252,9 +252,9 @@ The test numbers for Model B and Model C are marked *not measured* in Table 9 on
 
 ### 5.3 Error analysis
 
-The failure analysis has two measured components and one protocol.
+The failure analysis has two measured components and one protocol. The scale it works at is set: on the test split the from-scratch model misclassifies 2,312 of the 8,314 images, so roughly one image in four is an error and the question is which four.
 
-The first measured component is the per-class behaviour implied by the accuracy and Macro-F1 gap in Section 5.1: the from-scratch model's small classes are about five points behind its average, while the fine-tuned model's are within one point. That is a per-class statement that does not depend on inspecting individual images, and it is the reason the class-weight ablation in Section 4.4 was worth running.
+The first measured component is the per-class behaviour implied by the accuracy and Macro-F1 gap in Section 5.1: the from-scratch model's small classes are about six points behind its average, while the fine-tuned model's are within one point. That is a per-class statement that does not depend on inspecting individual images, and it is the reason the class-weight ablation in Section 4.4 was worth running.
 
 The second is the confusion structure the dataset predicts. PlantVillage contains several species with multiple disease classes photographed under identical conditions: six tomato classes, four corn classes, three potato classes, and so on. When a model confuses two classes, the confusion is far more likely to be within a species than across species, because the leaf shape and colour that identify the species are shared. The evaluator's confusion matrix is the instrument that turns that expectation into a number, and the most common off-diagonal cell is the one to report.
 
