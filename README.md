@@ -88,3 +88,34 @@ The images and the trained models live in Colab, not in the repository. Paste th
 Create and activate a Python virtual environment, then install:
 ```bash
 pip install -r requirements.txt
+
+
+## Data Engineering Ablation Studies
+
+### Experimental Setup
+- Model: Custom CNN (Model A)
+- Epochs: 5
+- Batch size: 32
+- Random seed: 42
+- Training subset: 10%
+- Validation subset: 20%
+- Hardware: Google Colab T4 GPU
+
+### Results
+
+| Experiment | Mean Recall |
+|---|---:|
+| Augmentation + Class Weights | 41.18% |
+| Without Augmentation | 46.41% |
+| Without Class Weights | 37.25% |
+
+### Findings
+- Training without augmentation achieved the highest mean recall.
+- With augmentation enabled, class weighting improved mean recall by 3.93 percentage points.
+- These findings are preliminary because the experiments used a subset of the dataset and five epochs.
+
+### Generated Outputs
+- `experiment_log.csv`
+- `per_class_recall.csv`
+- `recall_comparison.png`
+- Training and validation learning curves
