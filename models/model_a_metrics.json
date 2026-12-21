@@ -1,0 +1,15 @@
+{
+  "model": "Model A: Custom CNN",
+  "weights_path": "/content/drive/MyDrive/PlantDiseaseProject/Model_A_Outputs/model_a_best.keras",
+  "processed_data_dir": "/content/drive/.shortcut-targets-by-id/14fGn21lCo5K95fxMgC9_c9w2myMOuJpP/PlantDiseaseProject/Processed_Data",
+  "img_size": [
+    128,
+    128
+  ],
+  "val_samples": 8314,
+  "val_accuracy": 0.7119316815010825,
+  "val_macro_f1": 0.6552225763382376,
+  "test_samples": 8314,
+  "test_accuracy": 0.7115708443589127,
+  "test_macro_f1": 0.6573333694047802
+}
