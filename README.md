@@ -90,32 +90,20 @@ Create and activate a Python virtual environment, then install:
 pip install -r requirements.txt
 
 
+```
+
 ## Data Engineering Ablation Studies
 
-### Experimental Setup
-- Model: Custom CNN (Model A)
-- Epochs: 5
-- Batch size: 32
-- Random seed: 42
-- Training subset: 10%
-- Validation subset: 20%
-- Hardware: Google Colab T4 GPU
+The data engineering experiments compared the effect of training-only augmentation and balanced class weights using the custom CNN (Model A). The reference run used rotation and zoom augmentation together with class weights computed from the training labels. Two additional runs each removed one of these components while keeping the remaining settings fixed.
+
+The runs used a random seed of 42, a batch size of 32 and five epochs on a Google Colab T4 GPU. For a faster comparison, we sampled 10% of the training split and 20% of the validation split per class. The test split was reserved for final evaluation.
 
 ### Results
 
-| Experiment | Mean Recall |
-|---|---:|
-| Augmentation + Class Weights | 41.18% |
-| Without Augmentation | 46.41% |
-| Without Class Weights | 37.25% |
+The figure compares mean recall across the 39 classes on the validation subset. The run without augmentation achieved 46.41%, compared with 41.18% for the reference run. With augmentation enabled, the run without class weights achieved 37.25%, 3.93 percentage points below the reference.
 
-### Findings
-- Training without augmentation achieved the highest mean recall.
-- With augmentation enabled, class weighting improved mean recall by 3.93 percentage points.
-- These findings are preliminary because the experiments used a subset of the dataset and five epochs.
+![Data engineering ablation comparison](results/figures/recall_comparison.png)
 
-### Generated Outputs
-- `experiment_log.csv`
-- `per_class_recall.csv`
-- `recall_comparison.png`
-- Training and validation learning curves
+These results are preliminary because the experiments used subsets and a short training schedule. Longer training and additional seeds would help establish whether the observed differences persist.
+
+The notebook records the experiment log and per-class recall in the run output folder.
