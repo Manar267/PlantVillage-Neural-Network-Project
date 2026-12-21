@@ -34,8 +34,7 @@ Smallholder farmers and agricultural extension workers need a reliable, automate
 | :--- | :--- | :---: | :---: | :--- |
 | Simple Learned Baseline (LogReg, 32x32) | Val | `0.5870` | `0.4574` | Sampled subset (3k train / 1k val) |
 | Simple Learned Baseline (LogReg, 32x32) | Test | `0.5970` | `0.4944` | Sampled subset (1k test) |
-| Model A: Custom CNN (from scratch) | Val | `0.7119` | `0.6552` | 128x128 input; `models/model_a_best.keras`; from `models/model_a_metrics.json` |
-| Model A: Custom CNN (from scratch) | Test | `0.7116` | `0.6573` | same file; re-scored on the same rows by `src/evaluate.py` |
+| Model A: Custom CNN (from scratch) | Test | `0.7219` | `0.6631` | 128x128 input; top-3 `0.8913`, weighted-F1 `0.7157`, ROC-AUC macro `0.9909`, 2,312 errors; from `python src/evaluate.py`, recorded in `models/model_a_metrics.json` |
 | Model B: Pretrained CNN (Frozen Base) | Val | `0.9583` | `0.9473` | 128x128 input, 14,856,039 parameters of which 141,351 trainable |
 | Model C: Fine-Tuned Pretrained CNN | Val | `0.9774` | `0.9713` | 224x224 input, block5 unfrozen, 7,220,775 trainable; 36 of 39 classes improved over B |
 | Model B and Model C | Test | see `evaluation/results/summary.csv` | | produced by `python src/evaluate.py`, not estimated here |
