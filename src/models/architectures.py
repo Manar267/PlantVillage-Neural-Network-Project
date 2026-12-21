@@ -12,9 +12,13 @@ hands the model pixels in [0, 1]; the ImageNet VGG16 weights expect the 0-255
 scale, RGB converted to BGR, with the per-channel mean subtracted. The layer does
 that inside the graph, so training and inference cannot drift apart.
 
-``CUSTOM_OBJECTS`` is what ``src/evaluate.py`` (and any future ``src/predict.py``)
-passes to ``load_model``. Without it, loading fails with
-``Unknown layer: VGGPreprocess`` outside the Colab session that built the models.
+Both classes are registered under the package name ``plantvillage``, which is the
+name the saved models were built with: the config inside a ``.keras`` file asks for
+``plantvillage>VGGPreprocess``, and without that registration loading fails with
+``Could not locate class 'VGGPreprocess'`` even when the class exists in this module.
+
+``CUSTOM_OBJECTS`` is what ``src/evaluate.py`` and ``src/predict.py`` pass to
+``load_model`` as a second route to the same classes.
 
 The three ``build_*`` functions are placeholders: the architectures that were
 actually trained are defined in ``notebooks/model_architect_B_C (1).ipynb`` and
@@ -30,6 +34,7 @@ from tensorflow.keras.applications import vgg16
 INPUT_SCALE = 255.0
 
 
+@tf.keras.saving.register_keras_serializable(package="plantvillage")
 class VGGPreprocess(layers.Layer):
     """Scale to 0-255, then apply VGG16's ImageNet preprocessing, inside the graph.
 
@@ -62,6 +67,7 @@ class VGGPreprocess(layers.Layer):
         return config
 
 
+@tf.keras.saving.register_keras_serializable(package="plantvillage")
 class VGG16Preprocessing(VGGPreprocess):
     """The same transform, under the class name Model C was saved with."""
 
