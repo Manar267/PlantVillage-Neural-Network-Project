@@ -135,7 +135,7 @@ python src/train_model_a.py --dataset-root data/raw/PlantVillage   # retrain Mod
 
 `src/evaluate.py` writes `evaluation/results/summary.csv` and the per-model artefacts. It reads the test split once, in file order, and scores every model on the same rows.
 
-The written deliverables are in `report/`: `PlantVillage_Technical_Report.pdf` is the technical report and `SLIDES.pdf` is the deck for the discussion.
+The written deliverables are in `report/`: `PlantVillage_Technical_Report.pdf` is the technical report.
 
 ## Data Engineering Ablation Studies
 
