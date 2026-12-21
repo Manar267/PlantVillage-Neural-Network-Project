@@ -56,7 +56,7 @@ Options:
 
 ## Run it in Colab
 
-The images live in Colab, not in the repository, so this is the usual way to run it. Paste this cell into a Colab notebook: it clones the evaluation branch, fetches the two saved models from the shared Drive folder, finds the folder that holds the 39 class folders, evaluates Model B and Model C on `data/processed/test.csv`, and zips the results for download.
+The images live in Colab, not in the repository, so this is the usual way to run it. Paste this cell into a Colab notebook: it clones the evaluation branch, fetches the two saved models from the [shared Drive folder](https://drive.google.com/drive/folders/14fGn21lCo5K95fxMgC9_c9w2myMOuJpP), finds the folder that holds the 39 class folders, evaluates Model B and Model C on `data/processed/test.csv`, and zips the results for download.
 
 ```python
 # PlantVillage evaluation: Model B and Model C on the shared test split.
@@ -64,7 +64,7 @@ The images live in Colab, not in the repository, so this is the usual way to run
 %cd /content/pv_eval
 !pip install -q gdown scikit-learn matplotlib
 
-# saved models from the shared Drive folder (skip if they are already in models/)
+# saved models from the shared Drive folder (https://drive.google.com/drive/folders/14fGn21lCo5K95fxMgC9_c9w2myMOuJpP) (skip if they are already in models/)
 !gdown -q 1FDUMLYtyKbYbqEOVnHZmuVqPZggslaJT -O models/model_b_seed42.keras
 !gdown -q 1eb7hPNMIhtjZcMPhPe7zCUQrPd4S9OSW -O models/model_c_224px_lr1e-05_seed42.keras
 
@@ -94,7 +94,7 @@ print("dataset root:", ROOT)
 
 Notes on that cell:
 
-- Model A is not in the repository or the Drive folder, so it is not in the run. Once it is trained and saved, add `--model model_a=models/model_a.keras` and the summary table picks it up.
+- Model A is not in the repository or the [Drive folder](https://drive.google.com/drive/folders/14fGn21lCo5K95fxMgC9_c9w2myMOuJpP), so it is not in the run. Once it is trained and saved, add `--model model_a=models/model_a.keras` and the summary table picks it up.
 - If a model was saved with a custom layer (`VGGPreprocess`, `VGG16Preprocessing`), the load fails with a message naming it. Export the class from `src/models/architectures.py` as `CUSTOM_OBJECTS`, or run the cell in the session that built the model; the script passes any `CUSTOM_OBJECTS` it finds to `load_model`.
 - `ckpt_modelC.weights.h5` and `ckpt_run2.weights.h5` are weights-only checkpoints. The script refuses them on purpose; re-save the architecture plus weights as a `.keras` file.
 
