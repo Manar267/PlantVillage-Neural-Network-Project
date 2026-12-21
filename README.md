@@ -61,7 +61,7 @@ The Model B and Model C checkpoints are git-ignored and not in the repository; t
 
 ### Reproducing the results
 
-The images and the trained models live in Colab, not in the repository. Paste the cell from the "Run it in Colab" section of [`evaluation/README.md`](evaluation/README.md#run-it-in-colab): it clones the repository, downloads the saved Model B and Model C from the shared Drive folder, finds the folder that holds the 39 class folders, runs `src/evaluate.py` on the test split, and zips `evaluation/results/` for download.
+The images and the trained models live in Colab, not in the repository. Paste the cell from the "Run it in Colab" section of [`evaluation/README.md`](evaluation/README.md#run-it-in-colab): it clones the repository, downloads the saved Model B and Model C from the [shared Drive folder](https://drive.google.com/drive/folders/14fGn21lCo5K95fxMgC9_c9w2myMOuJpP), finds the folder that holds the 39 class folders, runs `src/evaluate.py` on the test split, and zips `evaluation/results/` for download.
 
 The output of that run is committed under `evaluation/results/`, so every test number in this README can be read from a clone with no GPU and no images; the Colab cell is only needed to re-run the evaluation.
 
@@ -118,7 +118,7 @@ python src/predict.py --model c --image path/to/leaf.jpg     # Model C, the fina
 python src/predict.py --model c --folder path/to/folder      # every image in a folder
 ```
 
-Model B and Model C are not in the repository, because a 58 MB and a 112 MB checkpoint do not belong in Git. Download them from the shared Drive folder:
+Model B and Model C are not in the repository, because a 58 MB and a 112 MB checkpoint do not belong in Git. Download them from the [shared Drive folder](https://drive.google.com/drive/folders/14fGn21lCo5K95fxMgC9_c9w2myMOuJpP):
 
 ```bash
 pip install gdown
