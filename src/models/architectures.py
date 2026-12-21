@@ -17,6 +17,12 @@ name the saved models were built with: the config inside a ``.keras`` file asks 
 ``plantvillage>VGGPreprocess``, and without that registration loading fails with
 ``Could not locate class 'VGGPreprocess'`` even when the class exists in this module.
 
+The registration goes through ``_register_serializable`` rather than a decorator
+written out twice: ``tf.keras.saving`` does not exist in every TensorFlow the
+project runs on, and a missing attribute there used to raise at import time,
+which took ``CUSTOM_OBJECTS`` down with it. The helper resolves whichever
+registration function the installed Keras has and never raises.
+
 ``CUSTOM_OBJECTS`` is what ``src/evaluate.py`` and ``src/predict.py`` pass to
 ``load_model``, and it carries both the plain and the package-qualified name of
 each class, so the lookup succeeds whether or not the registry was populated in
@@ -32,11 +38,59 @@ import tensorflow as tf
 from tensorflow.keras import layers
 from tensorflow.keras.applications import vgg16
 
+try:  # Keras 3 ships as its own package; older TensorFlow only has tf.keras.
+    import keras
+except ImportError:  # pragma: no cover
+    keras = None
+
 # src/data.py feeds [0, 1]. VGG16's ImageNet preprocessing expects [0, 255].
 INPUT_SCALE = 255.0
 
+# The package the saved models were built with. The config inside a .keras file
+# asks for "<package>><class>", so this name has to match exactly.
+PACKAGE = "plantvillage"
 
-@tf.keras.saving.register_keras_serializable(package="plantvillage")
+
+def _saving_modules():
+    """Every ``saving`` module this environment exposes, most specific first.
+
+    ``tf.keras.saving`` only exists from TensorFlow 2.13 on, and the Colab image
+    the models were built in does not always have it. Every lookup below is
+    therefore optional, and none of them may raise while this module imports.
+    """
+    found = []
+    for module in (keras, getattr(tf, "keras", None)):
+        saving = getattr(module, "saving", None) if module is not None else None
+        if saving is not None:
+            found.append(saving)
+    return found
+
+
+def _register_serializable(cls):
+    """Register a custom class under ``PACKAGE``, or return it untouched.
+
+    Registration is what lets ``load_model`` rebuild the graph from the config
+    stored in the file. It is best effort on purpose: if this Keras exposes no
+    registration function, the class comes back undecorated instead of raising,
+    because a module that fails to import is worse than a registry that is empty,
+    and ``CUSTOM_OBJECTS`` below carries the same names for ``load_model``.
+    """
+    candidates = []
+    for saving in _saving_modules():
+        candidates.append(getattr(saving, "register_keras_serializable", None))
+    utils = getattr(getattr(tf, "keras", None), "utils", None)
+    candidates.append(getattr(utils, "register_keras_serializable", None))
+    for register in candidates:
+        if not callable(register):
+            continue
+        try:
+            return register(package=PACKAGE)(cls)
+        except Exception:
+            return cls
+    return cls
+
+
+@_register_serializable
 class VGGPreprocess(layers.Layer):
     """Scale to 0-255, then apply VGG16's ImageNet preprocessing, inside the graph.
 
@@ -69,7 +123,7 @@ class VGGPreprocess(layers.Layer):
         return config
 
 
-@tf.keras.saving.register_keras_serializable(package="plantvillage")
+@_register_serializable
 class VGG16Preprocessing(VGGPreprocess):
     """The same transform, under the class name Model C was saved with."""
 
@@ -87,11 +141,25 @@ CUSTOM_OBJECTS = {
 }
 
 
+def _fill_registry(getter):
+    """Add every CUSTOM_OBJECTS name to one Keras registry, if it exists."""
+    if not callable(getter):
+        return
+    try:
+        registry = getter()
+    except Exception:
+        return
+    if isinstance(registry, dict):
+        for name, cls in CUSTOM_OBJECTS.items():
+            registry.setdefault(name, cls)
+
+
 def _register_custom_objects():
-    """Also put every CUSTOM_OBJECTS name in the process-wide Keras registry."""
-    registry = tf.keras.saving.get_custom_objects()
-    for name, cls in CUSTOM_OBJECTS.items():
-        registry.setdefault(name, cls)
+    """Also put every CUSTOM_OBJECTS name in the process-wide Keras registries."""
+    for saving in _saving_modules():
+        _fill_registry(getattr(saving, "get_custom_objects", None))
+    utils = getattr(getattr(tf, "keras", None), "utils", None)
+    _fill_registry(getattr(utils, "get_custom_objects", None))
 
 
 _register_custom_objects()
