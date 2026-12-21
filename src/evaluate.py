@@ -102,7 +102,7 @@ preprocess_image = TRAINING_DATA.preprocess_image
 create_dataset = TRAINING_DATA.create_dataset
 
 DEFAULT_MODELS = (
-    ("model_a", "models/model_a.keras"),
+        ("model_a", "models/model_a_best.keras"),
     ("model_b", "models/model_b.keras"),
     ("model_c", "models/model_c.keras"),
 )
@@ -299,16 +299,22 @@ def build_test_dataset(frame: pd.DataFrame, batch_size: int):
 
 def predict_probabilities(model, dataset, n_classes: int, model_name: str, n_samples: int):
     """Run the model over the test dataset and return (probabilities, was_softmaxed)."""
-    input_shape = model.input_shape
+        input_shape = model.input_shape
     if isinstance(input_shape, list):
-        input_shape = input_shape[0]
-    if tuple(input_shape[1:3]) != (IMG_SIZE, IMG_SIZE):
-        raise SystemExit(
-            f"{model_name}: model input shape is {input_shape} but src/data.py feeds "
-            f"{(IMG_SIZE, IMG_SIZE, 3)}. Retrain or resize consistently; evaluation would be meaningless."
+        raise SystemExit(f"{model_name}: only single-input image models are supported.")
+    if len(input_shape) != 4 or input_shape[-1] != 3:
+        raise SystemExit(f"{model_name}: expected an RGB image input, got {input_shape}.")
+    height, width = input_shape[1:3]
+    if height is None or width is None:
+        raise SystemExit(f"{model_name}: fixed image dimensions are required, got {input_shape}.")
+    if (height, width) != (IMG_SIZE, IMG_SIZE):
+        dataset = dataset.map(
+            lambda images, labels: (tf.image.resize(images, (height, width)), labels),
+            num_parallel_calls=tf.data.AUTOTUNE,
         )
+    print(f"[{model_name}] input size: {height}x{width}")
 
-    probabilities = np.asarray(model.predict(dataset, verbose=0), dtype=np.float64)
+probabilities = np.asarray(model.predict(dataset, verbose=0), dtype=np.float64)
     if probabilities.ndim != 2:
         raise SystemExit(f"{model_name}: expected 2-D probabilities, got shape {probabilities.shape}.")
     if probabilities.shape[0] != n_samples:
@@ -547,7 +553,7 @@ def load_keras_model(path, name):
         custom_objects.update(tf.keras.saving.get_custom_objects())
     except Exception:
         pass
-    for module_name in ("src.models.architectures", "src.models", "models"):
+        for module_name in ("src.models.preprocessing", "src.models.architectures", "src.models", "models"):
         try:
             module = importlib.import_module(module_name)
         except Exception:
