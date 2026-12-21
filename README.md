@@ -6,7 +6,7 @@ Track: Image Classification
 Dataset: PlantVillage (`55,425` verified images across `39` classes in project split; TFDS catalog notes `54,303` images across `39` classes)
 
 ## Project status
-Initial milestone documentation in progress. Dataset sources and version notes, class imbalance rationale (`Macro-F1`), team roles, and baseline results are documented below; full model training and ablations follow.
+Three models are trained and documented, the tuning and ablation results are logged, the test-set evaluator is `src/evaluate.py`, and the report and slides are in `report/`. Every number below comes from a file in this repository; where a number was not measured, the table says so.
 
 ## Dataset & Criteria Check
 - **Sources:** TensorFlow Datasets (`https://www.tensorflow.org/datasets/catalog/plant_village`), Mendeley (`https://data.mendeley.com/datasets/tywbtsjrjv/1`), and original paper (`https://arxiv.org/abs/1511.08060`).
@@ -34,9 +34,11 @@ Smallholder farmers and agricultural extension workers need a reliable, automate
 | :--- | :--- | :---: | :---: | :--- |
 | Simple Learned Baseline (LogReg, 32x32) | Val | `0.5870` | `0.4574` | Sampled subset (3k train / 1k val) |
 | Simple Learned Baseline (LogReg, 32x32) | Test | `0.5970` | `0.4944` | Sampled subset (1k test) |
-| Model A: Custom CNN (from scratch) | Val / Test | `pending` | `pending` | Conv2D(32) → BN → ReLU → MaxPool → Conv2D(64) → BN → ReLU → MaxPool → Conv2D(128) → BN → ReLU → MaxPool → Conv2D(256) → BN → ReLU → MaxPool → GlobalAveragePooling → Dropout(0.4) → Dense(39, softmax). Test metrics come from `python src/evaluate.py`, which writes `evaluation/results/model_a/`. |
-| Model B: Pretrained CNN (Frozen Base) | Val / Test | `TBD` | `TBD` | Frozen VGG16 base (ImageNet weights) |
-| Model C: Fine-Tuned Pretrained CNN | Val / Test | `TBD` | `TBD` | Fine-tuned top layers (3-seed evaluation) |
+| Model A: Custom CNN (from scratch) | Val | `0.7119` | `0.6552` | 128x128 input; `models/model_a_best.keras`; from `models/model_a_metrics.json` |
+| Model A: Custom CNN (from scratch) | Test | `0.7116` | `0.6573` | same file; re-scored on the same rows by `src/evaluate.py` |
+| Model B: Pretrained CNN (Frozen Base) | Val | `0.9583` | `0.9473` | 128x128 input, 14,856,039 parameters of which 141,351 trainable |
+| Model C: Fine-Tuned Pretrained CNN | Val | `0.9774` | `0.9713` | 224x224 input, block5 unfrozen, 7,220,775 trainable; 36 of 39 classes improved over B |
+| Model B and Model C | Test | see `evaluation/results/summary.csv` | | produced by `python src/evaluate.py`, not estimated here |
 
 
 ## Evaluation
@@ -84,13 +86,48 @@ The images and the trained models live in Colab, not in the repository. Paste th
 - `models/`: saved model artifacts.
 - `app/`: demonstration application.
 
-## Setup
-Create and activate a Python virtual environment, then install:
+## Setup and running it
+
+This is a Python project. On a clean machine or a fresh Colab session:
+
 ```bash
 pip install -r requirements.txt
-
-
 ```
+
+Then the one command that proves the checkout works, with no data and no GPU, in about half a minute:
+
+```bash
+python src/predict.py --check
+```
+
+It loads `models/model_a_best.keras` (the checkpoint that ships with the repository), prints the input size, the parameter count and the file size, runs one synthetic image through the model, and prints the top three classes. If that runs, the environment and the checkpoint are fine.
+
+To classify a real leaf:
+
+```bash
+python src/predict.py --image path/to/leaf.jpg
+python src/predict.py --model c --image path/to/leaf.jpg     # Model C, the final model
+python src/predict.py --model c --folder path/to/folder      # every image in a folder
+```
+
+Model B and Model C are not in the repository, because a 58 MB and a 112 MB checkpoint do not belong in Git. Download them from the shared Drive folder:
+
+```bash
+pip install gdown
+gdown 1FDUMLYtyKbYbqEOVnHZmuVqPZggslaJT -O models/model_b_seed42.keras
+gdown 1eb7hPNMIhtjZcMPhPe7zCUQrPd4S9OSW -O models/model_c_224px_lr1e-05_seed42.keras
+```
+
+To reproduce the reported numbers you also need the images. Put the 39 class folders under `data/raw/PlantVillage`, or pass `--dataset-root` to the folder that holds them:
+
+```bash
+python src/evaluate.py                 # all three models on the held-out test split
+python src/train_model_a.py --dataset-root data/raw/PlantVillage   # retrain Model A
+```
+
+`src/evaluate.py` writes `evaluation/results/summary.csv` and the per-model artefacts. It reads the test split once, in file order, and scores every model on the same rows.
+
+The written deliverables are in `report/`: `REPORT.pdf` is the technical report and `SLIDES.pdf` is the deck for the discussion.
 
 ## Data Engineering Ablation Studies
 

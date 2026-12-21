@@ -1,9 +1,17 @@
-tensorflow
-numpy
-pandas
-scikit-learn
-matplotlib
-seaborn
-Pillow
-PyYAML
-jupyter
+# Pinned versions. This is the set the project was run and checked with.
+#
+# tensorflow 2.22.0 requires keras>=3.12.0, and the checkpoints in models/ were
+# saved by Keras 3.15.1, so keras is pinned to that exact version: a .keras file
+# carries the Keras version that wrote it, and matching it removes one source of
+# "unknown layer" or deserialisation errors on a fresh machine.
+#
+# Install with:  pip install -r requirements.txt
+tensorflow==2.22.0
+keras==3.15.1
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
+seaborn==0.13.2
+Pillow==13.0.0
+PyYAML==6.0.5
